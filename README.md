@@ -71,3 +71,7 @@ Pour ajuster la palette de couleurs, modifiez les variables au début du fichier
   --gold: #d4af37;
 }
 ```
+
+## 📝 Licence
+
+Projet libre d'utilisation et de modification à des fins personnelles ou éducatives. Joyeuses fêtes ! 🎅✨
