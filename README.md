@@ -34,3 +34,18 @@ Lien vers le projet :
 - Code JavaScript commenté
 - addEventListener
 - localStorage
+
+## 📂 Structure du projet
+
+```text
+calendrier_de_l_avent/
+│
+├── index.html          # Page principale du site
+├── normalize.css       # Fichier normalize.css
+├── style.css           # Styles, variables CSS, grille responsive et animations
+├── script.js           # Génération dynamique des cases, gestion des clics et localStorage
+│
+├── img/                # favicon et prewiews
+│
+└── README.md           # Fichier de documentation du projet
+```
