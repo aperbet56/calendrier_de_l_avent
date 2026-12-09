@@ -1,0 +1,210 @@
+/**** Importation des polices ****/
+
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Mountains+of+Christmas:wght@400;700&display=swap');
+
+/**** reset ****/
+
+*,
+::before,
+::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/**** Variables CSS ****/
+
+:root {
+    --bg-dark: #0f291e;
+    --green-pine: #1b4332;
+    --red-bordeaux: #800f2f;
+    --gold: #d4af37;
+    --gold-light: #f3e5ab;
+    --cream: #fffdf7;
+    --text-dark: #2b2d42;
+    --font-title: "Mountains of Christmas", cursive;
+    --font-body: "Montserrat", sans-serif;
+    --transition-door: 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/**** body ****/
+
+body {
+    font-family: var(--font-body);
+    background: radial-gradient(circle at top, var(--green-pine), var(--bg-dark));
+    color: var(--cream);
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 2rem 1rem;
+}
+
+/**** header ****/
+
+header {
+    text-align: center;
+    margin-bottom: 2.5rem;
+    max-width: 600px;
+}
+
+h1 {
+    font-family: var(--font-title);
+    font-size: clamp(2.5rem, 6vw, 4rem);
+    color: var(--gold);
+    text-shadow: 2px 4px 10px rgba(0, 0, 0, 0.5);
+    letter-spacing: 2px;
+    margin-top: 0;
+    margin-bottom: 0.5rem;
+}
+
+header p {
+    font-size: 1rem;
+    color: var(--gold-light);
+    opacity: 0.9;
+    margin-bottom: 1.2rem;
+}
+
+/**** bouton reset ****/
+
+.reset-btn {
+    background-color: transparent;
+    color: var(--gold);
+    border: 1px solid var(--gold);
+    padding: 0.5rem 1.2rem;
+    border-radius: 20px;
+    font-family: var(--font-body);
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.reset-btn:hover {
+    background-color: var(--gold);
+    color: var(--bg-dark);
+}
+
+/**** main + grille de 24 cases ****/
+
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+    gap: 1.25rem;
+    width: 100%;
+    max-width: 1050px;
+}
+
+.door-container {
+    position: relative;
+    height: 175px;
+    perspective: 1000px;
+    cursor: pointer;
+}
+
+/**** Intérieur de la case à l'ouverture ****/
+
+.door-back {
+    position: absolute;
+    inset: 0;
+    background-color: var(--cream);
+    color: var(--text-dark);
+    border: 3px solid var(--gold);
+    border-radius: 12px;
+    padding: 0.85rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    box-shadow: inset 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.surprise-emoji {
+    font-size: 2.2rem;
+    margin-bottom: 0.4rem;
+    transform: scale(0.8);
+    transition: transform 0.5s ease 0.2s;
+}
+
+.surprise-text {
+    font-size: 0.82rem;
+    font-weight: 600;
+    line-height: 1.3;
+}
+
+/**** case porte fermée ****/
+
+.door-front {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, var(--red-bordeaux), #590d22);
+    border: 2px dashed var(--gold);
+    border-radius: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.4);
+    transform-origin: left center;
+    transition: transform var(--transition-door), filter 0.3s ease, box-shadow 0.3s ease;
+    z-index: 2;
+}
+
+/**** Alternance de couleur pour les cases paires ****/
+
+.door-container:nth-child(even) .door-front {
+    background: linear-gradient(135deg, var(--green-pine), #081c15);
+}
+
+.door-container:hover .door-front {
+    filter: brightness(1.15);
+    box-shadow: 0 12px 20px rgba(212, 175, 55, 0.25);
+}
+
+.door-number {
+    font-family: var(--font-title);
+    font-size: 3.2rem;
+    color: var(--gold);
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.6);
+    user-select: none;
+}
+
+/**** Style spécial de la case 24 ****/
+
+.door-special {
+    grid-column: span 1;
+}
+
+.door-special .door-front {
+    background: linear-gradient(135deg, #d4af37, #aa7c11);
+    border: 2px solid var(--cream);
+}
+
+.door-special .door-number {
+    color: var(--red-bordeaux);
+    font-size: 3.8rem;
+    text-shadow: 1px 1px 2px rgba(255, 255, 255, 0.5);
+}
+
+/**** Etat ouvert (CLASSE .is-open AJOUTÉE PAR JAVASCRIPT) ****/
+
+.door-container.is-open .door-front {
+    transform: rotateY(-115deg);
+    box-shadow: -5px 8px 15px rgba(0, 0, 0, 0.3);
+}
+
+.door-container.is-open .surprise-emoji {
+    transform: scale(1.1);
+}
+
+/**** footer ****/
+
+footer {
+    margin-top: 3rem;
+    font-size: 2rem;
+    font-weight: 600;
+    color: var(--gold-light);
+    text-align: center;
+    font-family: var(--font-title);
+}
