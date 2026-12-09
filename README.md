@@ -49,3 +49,25 @@ calendrier_de_l_avent/
 │
 └── README.md           # Fichier de documentation du projet
 ```
+
+## 🎨 Personnalisation
+
+Pour modifier les textes ou les emojis des surprises, ouvrez le fichier `script.js` et éditez le tableau `surprises` :
+
+```javascript
+const surprises = [
+  { day: 1, emoji: "🎄", text: "Votre message personnalisé ici !" },
+  // ...
+];
+```
+
+Pour ajuster la palette de couleurs, modifiez les variables au début du fichier `style.css` :
+
+```css
+:root {
+  --bg-dark: #0f291e;
+  --green-pine: #1b4332;
+  --red-bordeaux: #800f2f;
+  --gold: #d4af37;
+}
+```
