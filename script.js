@@ -112,8 +112,8 @@ const surprises = [
 ];
 
 // Récupération des éléments HTML5
-const calendarGrid = document.querySelector("#calendar-grid");
-const resetBtn = document.querySelector("#reset-btn");
+const calendarGrid = document.querySelector("#calendar__grid");
+const resetBtn = document.querySelector("#reset__btn");
 const storageKey = "advent_calendar_opened_doors";
 
 // Initialisation du localStorage
@@ -126,7 +126,7 @@ const saveState = () => {
 
 // Déclaration de la fonction toggleDoor qui va permettre de gérer le clic sur la case
 const toggleDoor = (doorElement, dayNumber) => {
-  const isOpen = doorElement.classList.toggle("is-open");
+  const isOpen = doorElement.classList.toggle("is__open");
 
   openedDoors = isOpen
     ? [...new Set([...openedDoors, dayNumber])] // Ajoute le jour sans doublon
@@ -139,18 +139,18 @@ const toggleDoor = (doorElement, dayNumber) => {
 // Déclaration de la fonction createDoorElement qui va permettre de créer les cases du calendrier
 const createDoorElement = (item) => {
   const doorContainer = document.createElement("div");
-  doorContainer.classList.add("door-container");
+  doorContainer.classList.add("door__container");
 
-  if (item.special) doorContainer.classList.add("door-special");
-  if (openedDoors.includes(item.day)) doorContainer.classList.add("is-open");
+  if (item.special) doorContainer.classList.add("door__special");
+  if (openedDoors.includes(item.day)) doorContainer.classList.add("is__open");
 
   doorContainer.innerHTML = `
-      <div class="door-front">
-        <span class="door-number">${item.day}</span>
+      <div class="door__front">
+        <span class="door__number">${item.day}</span>
       </div>
-      <div class="door-back">
-        <span class="surprise-emoji">${item.emoji}</span>
-        <p class="surprise-text">${item.text}</p>
+      <div class="door__back">
+        <span class="surprise__emoji">${item.emoji}</span>
+        <p class="surprise__text">${item.text}</p>
       </div>
     `;
 
@@ -178,8 +178,8 @@ const resetAllDoors = () => {
   // Appel de la fonction saveState()
   saveState();
   document
-    .querySelectorAll(".door-container")
-    .forEach((door) => door.classList.remove("is-open")); // retrait de la classe is-open
+    .querySelectorAll(".door__container")
+    .forEach((door) => door.classList.remove("is__open")); // retrait de la classe is-open
 };
 
 // Ecoute de l'événement "click" sur le bouton "reset" et appel de la fonction restAllDoors
