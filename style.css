@@ -68,7 +68,7 @@ header p {
 
 /**** bouton reset ****/
 
-.reset-btn {
+.reset__btn {
     background-color: transparent;
     color: var(--gold);
     border: 1px solid var(--gold);
@@ -81,14 +81,14 @@ header p {
     transition: background-color 0.3s ease, color 0.3s ease;
 }
 
-.reset-btn:hover {
+.reset__btn:hover {
     background-color: var(--gold);
     color: var(--bg-dark);
 }
 
 /**** main + grille de 24 cases ****/
 
-.calendar-grid {
+.calendar__grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
     gap: 1.25rem;
@@ -96,7 +96,7 @@ header p {
     max-width: 1050px;
 }
 
-.door-container {
+.door__container {
     position: relative;
     height: 175px;
     perspective: 1000px;
@@ -105,7 +105,7 @@ header p {
 
 /**** Intérieur de la case à l'ouverture ****/
 
-.door-back {
+.door__back {
     position: absolute;
     inset: 0;
     background-color: var(--cream);
@@ -121,14 +121,14 @@ header p {
     box-shadow: inset 0 4px 12px rgba(0, 0, 0, 0.15);
 }
 
-.surprise-emoji {
+.surprise__emoji {
     font-size: 2.2rem;
     margin-bottom: 0.4rem;
     transform: scale(0.8);
     transition: transform 0.5s ease 0.2s;
 }
 
-.surprise-text {
+.surprise__text {
     font-size: 0.82rem;
     font-weight: 600;
     line-height: 1.3;
@@ -136,7 +136,7 @@ header p {
 
 /**** case porte fermée ****/
 
-.door-front {
+.door__front {
     position: absolute;
     inset: 0;
     background: linear-gradient(135deg, var(--red-bordeaux), #590d22);
@@ -153,16 +153,16 @@ header p {
 
 /**** Alternance de couleur pour les cases paires ****/
 
-.door-container:nth-child(even) .door-front {
+.door__container:nth-child(even) .door__front {
     background: linear-gradient(135deg, var(--green-pine), #081c15);
 }
 
-.door-container:hover .door-front {
+.door__container:hover .door__front {
     filter: brightness(1.15);
     box-shadow: 0 12px 20px rgba(212, 175, 55, 0.25);
 }
 
-.door-number {
+.door__number {
     font-family: var(--font-title);
     font-size: 3.2rem;
     color: var(--gold);
@@ -172,16 +172,16 @@ header p {
 
 /**** Style spécial de la case 24 ****/
 
-.door-special {
+.door__special {
     grid-column: span 1;
 }
 
-.door-special .door-front {
+.door__special .door__front {
     background: linear-gradient(135deg, #d4af37, #aa7c11);
     border: 2px solid var(--cream);
 }
 
-.door-special .door-number {
+.door__special .door__number {
     color: var(--red-bordeaux);
     font-size: 3.8rem;
     text-shadow: 1px 1px 2px rgba(255, 255, 255, 0.5);
@@ -189,12 +189,12 @@ header p {
 
 /**** Etat ouvert (CLASSE .is-open AJOUTÉE PAR JAVASCRIPT) ****/
 
-.door-container.is-open .door-front {
+.door__container.is__open .door__front {
     transform: rotateY(-115deg);
     box-shadow: -5px 8px 15px rgba(0, 0, 0, 0.3);
 }
 
-.door-container.is-open .surprise-emoji {
+.door__container.is__open .surprise__emoji {
     transform: scale(1.1);
 }
 
